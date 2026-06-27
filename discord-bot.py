@@ -1,16 +1,21 @@
 import asyncio
 import discord
-import os 
+import os  # Standard Python library to read environment variables
 
-# Enable all required intents (Members and Message Content are needed for reaction tracking)
+# ─── INTENTS SETUP (REQUIRED BY DISCORD) ───
 intents = discord.Intents.default()
-intents.members = True
-intents.message_content = True
+intents.members = True          # Required to track who reacts and manage their roles
+intents.message_content = True  # Required to see messages and reactions properly
+intents.presences = True        # Required to match your Developer Portal intent settings
+
 client = discord.Client(intents=intents)
 
-# ─── CONFIGURATION (PRE-FILLED) ───
-TOKEN = 'MTUyMDM3NTM0NDk4MzQ0MTQyOA.GRxGe8.gjsChX6i2WErGHDOwgHKRsg18bX1iDkqBmLDXY'
-GUILD_ID = 1518208182177239120  
+# ─── CONFIGURATION ───
+# This pulls the hidden token securely from Render's settings
+TOKEN = os.environ.get('TOKEN')
+
+# Your Server ID remains the same
+GUILD_ID = 1518208182177239120
 
 # Track the generated setup messages to listen for reactions
 menu_messages = {}
